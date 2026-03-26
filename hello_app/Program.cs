@@ -23,4 +23,13 @@ app.MapGet(
     )
     .WithName("HelloEM");
 
+app.MapGet(
+        "/health",
+        () =>
+        {
+            return "Healthy";
+        }
+    )
+    .WithName("Health");
+
 app.Run();
