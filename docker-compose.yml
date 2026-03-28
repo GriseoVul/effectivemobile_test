@@ -1,0 +1,30 @@
+name: effective-mobile
+
+services:
+  hello_app:
+    build:
+      context: ./hello_app
+      target: runtime
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - nginx
+    networks:
+      - em-net
+
+  nginx:
+    image: nginx:stable
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    networks:
+      - em-net
+
+networks:
+  em-net:
